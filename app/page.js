@@ -49,7 +49,7 @@ export default function Home() {
           <h1 className="text-black sm:text-5xl text-3xl text-center pt-20 font-serif font-medium">Unlock a World of Knowledge</h1>
           <p className="text-black text-center pt-2">Access a wide range of structured learning materials and take your academic journey to the next level.</p>
           <div className="flex flex-col mx-[25%] gap-3 md:mx-auto md:flex-row md:justify-center md:gap-5">
-              <a href="https://edutube.dctofficethapar.xyz/" target="_blank" rel="noopener noreferrer">  
+              <a href="https://edutube.thapar.edu/" target="_blank" rel="noopener noreferrer">  
                 <button
                   type="button"
                   className="mt-5 h-11 w-56 rounded-3xl bg-[#570f07] px-6 text-sm font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#6b140a] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#570f07]/40"
