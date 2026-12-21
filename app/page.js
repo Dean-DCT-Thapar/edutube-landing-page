@@ -1,177 +1,167 @@
-'use client'
 import Image from "next/image";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
 
-export default function Home() {
-  return (  
-    <>
-      <div className="bg-[#e3e3e3] h-20 sm:h-20 sm:w-full">
-        <ul className="flex flex-row justify-between w-1/2">
-          <li className="hover:scale-105 transition-all duration-300">
-            <a href="https://thapar.edu/">
-              <img src="/logomob.webp" className="h-16 w-24 ml-3 pt-5 block sm:hidden"/>
-              <img className="h-16 w-28 ml-3 pt-3 sm:h-16 hidden sm:block" src="/thaparLogo.webp" alt="thapar logo"/>
+const EDUTUBE_URL = "https://edutube.thapar.edu/";
+const CONFERENCES_URL = "https://portal.core.edu.au/conf-ranks/";
+
+const resources = [
+  {
+    name: "NPTEL",
+    href: "https://nptel.ac.in/",
+    text: "Free video courses from the IITs and IISc.",
+  },
+  {
+    name: "Library",
+    href: "https://cl.thapar.edu/",
+    text: (
+      <>
+        Nava Nalanda Central Library: books, <span className="whitespace-nowrap">e-journals</span>{" "}
+        and catalogues.
+      </>
+    ),
+  },
+  {
+    name: "Shodh Ratna",
+    href: "https://shodhratna.thapar.edu:8443/jspui/",
+    text: "Thapar's research archive: journal articles, conference papers, project reports and patents.",
+  },
+];
+
+const team = [
+  { name: "Prof. Neeraj Kumar", role: "Dean, DCT", photo: "/neeraj.jpg" },
+  { name: "Dr. Hemdutt Joshi", role: "Associate Dean, DCT", photo: "/hemdutt.jpg" },
+  { name: "Dr. Rohit Kumar Singla", role: "Associate Dean, DCT", photo: "/rohit.jpg" },
+  { name: "Shri Ram", role: "Librarian", photo: "/shri_ram.jpg" },
+  { name: "Aahil Khan", role: "Team Member", photo: "/aahil.jpeg" },
+  { name: "Devansh Sharma", role: "Operations Manager", photo: "/devansh.jpeg" },
+];
+
+function Hero() {
+  return (
+    <section className="relative bg-maroon lg:bg-transparent">
+      <div className="relative h-[200px] sm:h-72 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[50%] xl:w-[56%]">
+        <Image
+          src="/mHostel.jpg"
+          alt="Red buildings beside the running track on the Thapar campus"
+          fill
+          priority
+          sizes="(min-width: 1024px) 56vw, 100vw"
+          className="object-cover object-[70%_40%]"
+        />
+      </div>
+      <div className="slant-right absolute inset-y-0 left-0 hidden w-[60%] bg-maroon lg:block xl:w-[54%]" />
+      <div className="wrap relative py-7 text-white sm:py-10 lg:flex lg:min-h-[460px] lg:items-center">
+        <div className="lg:max-w-[460px] xl:max-w-[540px]">
+          <h1 className="text-[28px] font-bold leading-tight sm:text-4xl sm:leading-tight xl:text-[44px] xl:leading-tight">
+            Thapar Digital Content Management System
+          </h1>
+          <p className="mt-4 max-w-[30rem] leading-relaxed sm:text-lg">
+            Recorded lectures from Thapar faculty, organised by course. Watch at your own pace and
+            pick up where you left off.
+          </p>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:gap-4 lg:mt-8 lg:gap-3 xl:gap-4">
+            <a
+              href={EDUTUBE_URL}
+              className="flex min-h-[52px] items-center justify-center whitespace-nowrap rounded bg-white px-7 text-lg font-bold text-maroon hover:bg-mist focus-visible:outline-white lg:px-5 xl:px-7"
+            >
+              Explore Thapar EduTube
             </a>
-          </li>
-          <li className="mt-6 hover:scale-110 transition-all duration-300">
-            <a href="https://thapar.edu/" className="text-black opacity-0 md:opacity-100">HOME</a>
-          </li>
-          <li className="mt-6 hover:scale-110 transition-all duration-300">
-            <a href="https://nptel.ac.in/" className="text-black opacity-0 md:opacity-100">NPTEL</a>
-          </li>
-          <li className="mt-6 hover:scale-110 transition-all duration-300">
-            <a href="https://cl.thapar.edu/" className="text-black opacity-0 md:opacity-100">LIBRARY</a>
-          </li>
-          <li className="mt-6 hover:scale-110 transition-all duration-300">
-            <a href="https://shodhratna.thapar.edu:8443/jspui/" className="text-black opacity-0 md:opacity-100">SHODH RATNA</a>
-          </li>
-        </ul>
-      </div>
-      <div>
-        <Image className="sm:h-80 h-66 w-screen opacity-65" src="/mHostel.jpg" alt="Photo" width={500} height={500} />
-        <div className="absolute sm:top-32 top-[12%] left-1/2 transform -translate-x-1/2 w-3/4 group sm:py-5 bg-black opacity-65" style={{left: '15%', animation: 'slide 1s ease-in-out forwards'}}>
-          <h1 className="text-center text-2xl h-12 sm:h-fit sm:text-5xl font-bold" style={{animation: 'slide 1s ease-in-out forwards'}}>THAPAR DIGITAL CONTENT MANAGEMENT SYSTEM</h1>
-          <h2 className="text-center opacity-0 transition ease-in-out duration-500 sm:group-hover:opacity-100"> -Empowering Education Empowering Nation</h2>
-        </div> 
-      </div>
-
-      <style>{`
-        @keyframes slide {
-          0% {
-            transform: translateX(100%);
-          }
-          100% {
-            transform: translateX(0);
-          }
-        }
-      `}</style>
-      <div className="bg-[#eeedec] h-full w-full">
-        <div>
-          <h1 className="text-black sm:text-5xl text-3xl text-center pt-20 font-serif font-medium">Unlock a World of Knowledge</h1>
-          <p className="text-black text-center pt-2">Access a wide range of structured learning materials and take your academic journey to the next level.</p>
-          <div className="flex flex-col mx-[25%] gap-3 md:mx-auto md:flex-row md:justify-center md:gap-5">
-              <a href="https://edutube.dctofficethapar.xyz/" target="_blank" rel="noopener noreferrer">  
-                <button
-                  type="button"
-                  className="mt-5 h-11 w-56 rounded-3xl bg-[#570f07] px-6 text-sm font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#6b140a] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#570f07]/40"
-                >
-                  Explore Thapar Edutube
-                </button>
-              </a>
-              <a href="http://www.conferenceranks.com/" target="_blank" rel="noopener noreferrer">       
-                <button type="button" className="text-[#570f07] mt-5 w-48 h-10 border-2 border-[#570f07] rounded-3xl font-semibold">Explore Conferences</button>
-              </a>
+            <a
+              href={CONFERENCES_URL}
+              className="flex min-h-[52px] items-center justify-center whitespace-nowrap rounded border border-white px-6 font-medium text-white hover:bg-maroon-dark focus-visible:outline-white lg:px-5 xl:px-6"
+            >
+              Explore Conferences
+            </a>
           </div>
-        </div>
-        <div className="flex flex-row mt-28 sm:ml-28 ml-14">
-          <img className="h-96 w-96 mt-0 md:mt-0 mr-10 -ml-14 hidden md:block" src="/change.jpg" alt="photo" />
-          <div className="w-50">
-            <div className="mb-5">
-              <h1 className="text-black font-serif text-3xl">Structured Learning</h1>
-              <p className="text-black w-3/4">Students will have access to a comprehensive, centralized repository of all course materials, including lectures, presentations, and notes, organized in a clear and intuitive format.</p>
-              <div className="border border-black w-3/4 mt-2"/>
-            </div>
-            <div className="mb-5">
-              <h1 className="text-black font-serif text-3xl">Flexible Teaching</h1>
-              <p className="text-black w-3/4">Students enjoy the freedom to customize their learning experience by selecting different instructors for various course components or even exploring the same topic from multiple perspectives to gain a deeper understanding.</p>
-              <div className="border border-black w-3/4 mt-2"/>
-            </div>
-            <div className="mb-5">
-              <h1 className="text-black font-serif text-3xl">Personalized Tracking</h1>
-              <p className="text-black w-3/4"> Each student can monitor and maintain a detailed record of their academic progress, including the number of lectures completed, to ensure a personalized and efficient learning journey</p>
-              <div className="border border-black w-3/4 mt-2"/> 
-            </div>
-          </div>
-        </div>
-        <div className="sm:w-[75vw] sm:mx-auto">
-          <h1 className="font-serif text-black text-4xl font-medium text-center mt-10">Our Team</h1>
-          <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-8 justify-items-center">
-          <div className="group hover:cursor-pointer">
-              <img src="/neeraj.jpg" width={`190px`} height={`220px`} className="mx-auto h-[220px] w-[190px] object-cover transition duration-500 group-hover:opacity-45"/>
-              <div className="text-black w-full relative -top-1/2 left-0 opacity-0 transition duration-500 group-hover:opacity-100">
-                <p className="text-center text-sm text-[#570f07] font-serif">NEERAJ KUMAR</p>
-                <p className="text-center text-sm font-serif">DEAN-DCT</p>
-              </div>
-              <div className="text-black mx-auto w-full -mt-10 opacity-100 transition duration-500 group-hover:opacity-0">
-                <p className="text-center text-[#570f07] font-serif">PROF. NEERAJ KUMAR</p>
-                <p className="text-center font-serif">DEAN-DCT</p>
-              </div>
-            </div>
-            <div className="group hover:cursor-pointer">
-              <img src="/hemdutt.jpg" width={`190px`} height={`220px`} className="mx-auto h-[220px] w-[190px] object-cover transition duration-500 group-hover:opacity-45"/>
-              <div className="text-black w-full relative -top-1/2 left-0 opacity-0 transition duration-500 group-hover:opacity-100">
-                <p className="text-center text-sm text-[#570f07] font-serif">HEMDUTT JOSHI</p>
-                <p className="text-center text-sm font-serif">ASSO. DEAN-DCT</p>
-              </div>
-              <div className="text-black mx-auto w-full -mt-10 opacity-100 transition duration-500 group-hover:opacity-0">
-                <p className="text-center text-[#570f07] font-serif">DR. HEMDUTT JOSHI</p>
-                <p className="text-center font-serif">ASSOCIATE DEAN-DCT</p>
-              </div>
-            </div>
-
-            <div className="group hover:cursor-pointer">
-              <img src="/rohit.jpg" width={`190px`} height={`220px`} className="mx-auto h-[220px] w-[190px] object-cover transition duration-500 group-hover:opacity-45"/>
-              <div className="text-black w-full relative -top-1/2 left-0 opacity-0 transition duration-500 group-hover:opacity-100">
-                <p className="text-center text-sm text-[#570f07] font-serif">DR. ROHIT KUMAR SINGLA</p>
-                <p className="text-center text-sm font-serif">ASSO. DEAN-DCT</p>
-              </div>
-              <div className="text-black mx-auto w-full -mt-10 opacity-100 transition duration-500 group-hover:opacity-0">
-                <p className="text-center text-[#570f07] font-serif">DR. ROHIT KUMAR SINGLA</p>
-                <p className="text-center font-serif">ASSOCIATE DEAN-DCT</p>
-              </div>
-            </div>
-
-            <div className="group hover:cursor-pointer">
-              <img src="/shri_ram.jpg" width={`190px`} height={`220px`} className="mx-auto h-[220px] w-[190px] object-cover transition duration-500 group-hover:opacity-45"/>
-              <div className="text-black w-full relative -top-1/2 left-0 opacity-0 transition duration-500 group-hover:opacity-100">
-                <p className="text-center text-sm text-[#570f07] font-serif">SHRI RAM</p>
-                <p className="text-center text-sm font-serif">LIBRARIAN</p>
-              </div>
-              <div className="text-black mx-auto w-full -mt-10 opacity-100 transition duration-500 group-hover:opacity-0">
-                <p className="text-center text-[#570f07] font-serif">SHRI RAM</p>
-                <p className="text-center font-serif">LIBRARIAN</p>
-              </div>
-            </div>
-            
-          </div>
-          <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-8 justify-items-center">
-            <div className="group hover:cursor-pointer sm:col-start-2">
-              <img src="/aahil.jpeg" width={`190px`} height={`220px`} className="mx-auto h-[220px] w-[190px] object-cover transition duration-500 group-hover:opacity-45"/>
-              <div className="text-black w-full relative -top-1/2 left-0 opacity-0 transition duration-500 group-hover:opacity-100">
-                <p className="text-center text-sm text-[#570f07] font-serif">AAHIL KHAN</p>
-                <p className="text-center text-sm font-serif">TEAM MEMBER</p>
-              </div>
-              <div className="text-black mx-auto w-full -mt-10 opacity-100 transition duration-500 group-hover:opacity-0">
-                <p className="text-center text-[#570f07] font-serif">AAHIL KHAN</p>
-                <p className="text-center font-serif">TEAM MEMBER</p>
-              </div>
-            </div>
-
-            <div className="group hover:cursor-pointer sm:col-start-3">
-              <img src="/devansh.jpeg" width={`190px`} height={`220px`} className="mx-auto h-[220px] w-[190px] object-cover transition duration-500 group-hover:opacity-45"/>
-              <div className="text-black w-full relative -top-1/2 left-0 opacity-0 transition duration-500 group-hover:opacity-100">
-                <p className="text-center text-sm text-[#570f07] font-serif">DEVANSH SHARMA</p>
-                <p className="text-center text-sm font-serif">OPERATIONS MANAGER</p>
-              </div>
-              <div className="text-black mx-auto w-full -mt-10 opacity-100 transition duration-500 group-hover:opacity-0">
-                <p className="text-center text-[#570f07] font-serif">DEVANSH SHARMA</p>
-                <p className="text-center font-serif">OPERATIONS MANAGER</p>
-              </div>
-            </div>  
-
-          </div>
-        </div>
-        <div className="mt-5 sm:bg-[#e3e3e3] bg-[#e3e3e3] h-72 hidden sm:block">
-          <img className="mx-auto" src="/footerLogo.png" alt="footer"/>
-          <ul className="text-black flex flex-row justify-center">
-            <li className="mr-3 hover:scale-110 transition-all duration-300"><a href="https://www.thapar.edu/academics">Academics</a></li>
-            <li className="mr-3 hover:scale-110 transition-all duration-300"><a href="https://thapar.edu/aboutus">About</a></li>
-            <li className="mr-3 hover:scale-110 transition-all duration-300"><a href="https://www.instagram.com/tietofficial?igsh=emFnanNkYW9uaWpu">Socials</a></li>
-            <li className="mr-3 hover:scale-110 transition-all duration-300"><a href="https://thapar.edu/">Official Website</a></li>
-            <li className="mr-3 hover:scale-110 transition-all duration-300"><a href="https://www.thapar.edu/pages/contactus">Contact Us</a></li>
-          </ul>
         </div>
       </div>
-    </>
+    </section>
   );
 }
 
+function Resources() {
+  return (
+    <section aria-labelledby="resources" className="wrap py-12 lg:py-16">
+      <div className="grid gap-8 md:grid-cols-2 md:items-center lg:gap-14">
+        <Image
+          src="/change.jpg"
+          alt="Reading desks and bookshelves inside the library"
+          width={589}
+          height={390}
+          sizes="(min-width: 1168px) 560px, (min-width: 768px) 50vw, 100vw"
+          className="h-auto w-full max-w-[560px] rounded"
+        />
+        <div>
+          <h2 id="resources" className="section-heading">
+            Other learning resources
+          </h2>
+          <ul className="mt-4 divide-y divide-gray-300">
+            {resources.map(({ name, href, text }) => (
+              <li key={name}>
+                <a href={href} className="group flex items-center justify-between gap-6 py-4">
+                  <span>
+                    <span className="block text-lg font-bold text-maroon underline-offset-4 group-hover:underline">
+                      {name}
+                    </span>
+                    <span className="mt-1 block leading-relaxed">{text}</span>
+                  </span>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    className="h-5 w-5 shrink-0 fill-none stroke-maroon stroke-2"
+                  >
+                    <path d="M4 12h15M13 6l6 6-6 6" />
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Team() {
+  return (
+    <section aria-labelledby="team" className="bg-[#f4f4f4] py-12 lg:py-16">
+      <div className="wrap">
+        <h2 id="team" className="section-heading">
+          Our team
+        </h2>
+        <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-6">
+          {team.map(({ name, role, photo }) => (
+            <li key={name}>
+              <div className="relative aspect-[4/5] overflow-hidden rounded bg-mist">
+                <Image
+                  src={photo}
+                  alt={`Portrait of ${name}`}
+                  fill
+                  sizes="(min-width: 1024px) 180px, (min-width: 640px) 33vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+              <h3 className="mt-3 font-bold leading-snug">{name}</h3>
+              <p className="mt-0.5 text-sm">{role}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export default function Home() {
+  return (
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <Resources />
+        <Team />
+      </main>
+      <Footer />
+    </>
+  );
+}
