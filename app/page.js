@@ -63,12 +63,16 @@ function Hero() {
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:gap-4 lg:mt-8 lg:gap-3 xl:gap-4">
             <a
               href={EDUTUBE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex min-h-[52px] items-center justify-center whitespace-nowrap rounded bg-white px-7 text-lg font-bold text-maroon hover:bg-mist focus-visible:outline-white lg:px-5 xl:px-7"
             >
               Explore Thapar EduTube
             </a>
             <a
               href={CONFERENCES_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex min-h-[52px] items-center justify-center whitespace-nowrap rounded border border-white px-6 font-medium text-white hover:bg-maroon-dark focus-visible:outline-white lg:px-5 xl:px-6"
             >
               Explore Conferences
@@ -99,7 +103,12 @@ function Resources() {
           <ul className="mt-4 divide-y divide-gray-300">
             {resources.map(({ name, href, text }) => (
               <li key={name}>
-                <a href={href} className="group flex items-center justify-between gap-6 py-4">
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between gap-6 py-4"
+                >
                   <span>
                     <span className="block text-lg font-bold text-maroon underline-offset-4 group-hover:underline">
                       {name}

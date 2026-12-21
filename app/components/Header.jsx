@@ -11,7 +11,12 @@ export default function Header() {
   return (
     <header className="border-b-2 border-maroon bg-mist">
       <div className="wrap flex flex-col md:h-20 md:flex-row md:items-center md:justify-between">
-        <a href="https://thapar.edu/" className="mt-2 self-start py-1 md:mt-0 md:self-auto">
+        <a
+          href="https://thapar.edu/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 self-start py-1 md:mt-0 md:self-auto"
+        >
           <Image
             src="/thapar-logo.png"
             alt="Thapar Institute of Engineering and Technology"
@@ -27,6 +32,8 @@ export default function Header() {
               <li key={label}>
                 <a
                   href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex h-12 items-center whitespace-nowrap px-2 underline-offset-8 hover:text-maroon hover:underline"
                 >
                   {label}

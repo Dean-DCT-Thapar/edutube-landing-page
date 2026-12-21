@@ -26,6 +26,8 @@ export default function Footer() {
               <li key={label}>
                 <a
                   href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex h-11 items-center px-2 underline-offset-4 hover:text-maroon hover:underline"
                 >
                   {label}
